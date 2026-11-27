@@ -16,6 +16,12 @@ country_event = {
         add_ideas = legion_volunteer
     }
 
+    immediate = {
+        hidden = { 
+            country_event = { id = russiaRUSF.49 days = 365 }
+        }
+    }
+
     trigger = {
         tag = RUS
         NOT = { has_idea = legion_volunteer }
@@ -1630,14 +1636,14 @@ country_event = { # INT agrees
     }
 
     immediate = { 
-        trigger = { 
+        limit = { 
             ENG = { has_capitulated = no }
         }
         news_event = { id = russiaRUSFN.9 days = 1 } 
     }
 
     immediate = { 
-        trigger = { 
+        limit = { 
             ENG = { has_capitulated = yes }
         }
         news_event = { id = russiaRUSFN.17 days = 1 }
@@ -3096,6 +3102,7 @@ country_event = {
                 recon = { x = 0 y = 1 }
             } 
         } 
+        RUS = { add_to_faction = CZE }
         }
         
         9 = { set_state_controller_to = AUS add_core_of = AUS }   
@@ -3198,6 +3205,7 @@ country_event = {
                 recon = { x = 0 y = 1 }
             } 
         }
+        RUS = { add_to_faction = CZE }
         }
         9 = { set_state_controller_to = AUS add_core_of = AUS }   
         69 = { set_state_controller_to = AUS add_core_of = AUS } 
@@ -3263,6 +3271,7 @@ country_event = {
         1090 = { transfer_state_to = CZE add_core_of = CZE } 
         71 = { transfer_state_to = CZE add_core_of = CZE }
         664 = { transfer_state_to = CZE add_core_of = CZE }
+        RUS = { add_to_faction = CZE }
         CZE = { 
             CZE = { set_cosmetic_tag = CZE_czechoslavakia }
             country_event = { id = russiaRUSF.94 } 
@@ -5136,8 +5145,8 @@ country_event = {
                         }
                     }
                 }
-                RUS = { country_event = { id = russiaRUSF.109 days = 1 } }
             }
+            RUS = { country_event = { id = russiaRUSF.109 days = 1 } }
         }
         if = {  #yes buda
             limit = { 
@@ -5146,6 +5155,16 @@ country_event = {
                         is_controlled_by = RUS
                         controller = {
                             is_in_faction_with = RUS
+                        }
+                    }
+                }
+                not = { 
+                    9 = { 
+                        OR = { 
+                            is_controlled_by = RUS
+                            controller = {
+                                is_in_faction_with = RUS
+                            }
                         }
                     }
                 }
@@ -5637,7 +5656,8 @@ country_event = { #Ottoman separate peace
     }
 
     trigger = { 
-        OTT = { has_capitulated = yes }
+        original_tag = RUS
+        OTT = { surrender_progress < 0.40 }
         OTT = { is_in_faction_with = GER }
         RUS = { 
             has_war_with = OTT
@@ -5757,6 +5777,19 @@ country_event = { #Ottoman separate peace
             OTT = { end_puppet = PER }
             puppet = { target = PER }
         }
+        if = { 
+            limit = { 
+                AZR =  { is_puppet_of = OTT}
+            }
+            OTT = { end_puppet = AZR }
+            annex_country = {
+                target = AZR
+            } 
+        }
+    }
+
+    option = { 
+        name = "We will not negotiate with the Ottomans"
     }
 }
 country_event = { #Peace with Buda and Prague (you get Czechs)
@@ -5938,41 +5971,30 @@ country_event = { #Peace with Buda and Prague (you get Czechs)
         }
         if = { 
             limit = { 
-                CZE = { exists = yes }
-                CZE = { is_in_faction_with = GER }
                 AUS = { exists = no }
+                CZE = { is_in_faction_with = GER }
             }
             CZE = { leave_faction = yes }
         }
         if = { 
             limit = { 
-                CZE = { exists = yes }
                 CZE = { is_puppet_of = AUS }
             }
-            AUS = { end_puppet = CZE }
-            CZE = { leave_faction = yes }
-            CZE = { drop_cosmetic_tag = yes }
-            CZE = { set_cosmetic_tag = CZE_czechoslavakia }
             RUS = { country_event = { id = russiaRUSF.110 days = 15 } }
-            CZE = { set_state_owner = 9 }
-            CZE = { set_state_owner = 75 }
-            CZE = { set_state_owner = 924 }
-            CZE = { set_state_owner = 70 }
-            CZE = { set_state_owner = 71 }
-            CZE = { set_state_owner = 664 }
-            CZE = { set_state_owner = 73 }
-            CZE = { set_state_owner = 1090 }
-            GER = { set_state_owner = 69 }
-            GER = { set_state_owner = 786 }
-            GER = { set_state_owner = 74 }
+            RUS = { 
+                annex_country = {
+                    target = CZE
+                    transfer_troops = no
+                }
+            }
         }
-        IF = { 
+        if = { 
             limit = { 
                 CZE = { exists = yes }
                 CZE = { is_in_faction_with = RUS }
             }
             CZE = { set_state_owner = 73 }
-            RUS = { country_event = { id = russiaRUSF.110 days = 45 } }
+            RUS = { country_event = { id = russiaRUSF.110 days = 15 } }
         }
         if = { 
             limit = { 
@@ -6031,7 +6053,7 @@ country_event = {
 }
 country_event = { 
     id = russiaRUSF.112
-    title = "Kingdom of Czechsolovakia!"
+    title = "Kingdom of Czechoslovakia!"
     desc = russiaRUSF.112.d
     is_triggered_only = yes 
 
@@ -6301,7 +6323,7 @@ country_event = {
 
     desc = { 
         trigger = { 
-            has_ruling_party = national_populist
+            RUS = { has_government = national_populist }
         }
         text = russiaRUSF.119.d.3
     }
@@ -6415,5 +6437,24 @@ unit_leader_event = {
             promote_leader = yes 
         } 
         add_political_power = -100  
+    }
+}
+country_event = { 
+    id = russiaRUSF.125
+    title = "Rhine Event - Background"
+    desc = "bleh"
+    hidden = yes
+    fire_only_once = yes 
+
+    trigger = { 
+        OR = { 
+            51 = { is_controlled_by = INT }
+            55 = { is_controlled_by = INT }
+            780 = { is_controlled_by = INT}
+        }
+    }
+
+    immediate = { 
+        news_event = russiaRUSFN.34
     }
 }

@@ -1,4 +1,3 @@
-
 #RUSF
 HLA = "countries/EastEur.txt"
 FRG = "countries/EastEur.txt"

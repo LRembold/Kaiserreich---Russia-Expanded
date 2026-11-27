@@ -560,3 +560,24 @@ news_event = {
         name = "Next stop, Pusan!"
     }
 }
+news_event = { 
+    id = russiaRUSFN.34
+    title = "Syndicalist`s cross the Rhine"
+    picture = GFX_event_Rhine
+    major = yes
+    desc = russiaRUSFN.34.d
+    is_triggered_only = yes
+
+    option = {
+        trigger = { 
+            not = { tag = RUS }
+        }
+        name = "The Japanese Empire is done"
+    }
+    option = {
+        trigger = { 
+            tag = RUS
+        }
+        name = "Next stop, Pusan!"
+    }
+}

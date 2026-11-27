@@ -788,7 +788,6 @@ SAF_socialist_civil_war = {
 	color_ui = rgb { 193 43 43 }
 }
 
-
 #Russia Expanded
 
 GDF_FIN= {

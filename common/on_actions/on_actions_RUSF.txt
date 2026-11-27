@@ -24,6 +24,7 @@ on_actions = {
                     RUS_Sofia_bode = {
                         skill = 6                              
                         NOT = { has_character_flag = RUSF_level5_event_done } 
+                        has_character_flag = check_bode 
                     }  
                 }
                 RUS_Sofia_bode = {

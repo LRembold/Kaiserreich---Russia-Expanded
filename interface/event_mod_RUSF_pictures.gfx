@@ -481,12 +481,12 @@ spriteTypes = {
     }
 
      spriteType = {
-        name = "GFX_idea_GDF_Factories"
+        name = GFX_idea_GDF_Factories
         texturefile = "gfx/interface_mod_pictures/ideas/idea_pay.dds"
     }
 
     spriteType = {
-        name = "GFX_idea_Turkestan_Volunteer"
+        name = GFX_idea_Turkestan_Volunteer
         texturefile = "gfx/interface_mod_pictures/ideas/advisors_russia.dds"
     }
 
@@ -506,12 +506,12 @@ spriteTypes = {
     }
 
     spriteType = {
-        name = "GFX_idea_GER_lost_east"
+        name = GFX_idea_GER_lost_east
         texturefile = "gfx/interface_mod_pictures/ideas/idea_pay.dds"
     }
 
     spriteType = {
-        name = "GFX_idea_RUS_German_Evacuations"
+        name = GFX_idea_RUS_German_Evacuations
         texturefile = "gfx/interface_mod_pictures/ideas/idea_pay.dds"
     }
 
@@ -521,7 +521,7 @@ spriteTypes = {
     }
 
     spriteType = {
-        name = "GFX_idea_RUSF_AMTORG_Naval_pay"
+        name = GFX_idea_RUSF_AMTORG_Naval_pay
         texturefile = "gfx/interface_mod_pictures/ideas/amtorg_ship.dds"
     }
 
@@ -568,6 +568,11 @@ spriteTypes = {
     spriteType = { 
         name = GFX_Socialists_Spain_Volunteers
         texturefile = "gfx/event_mod_pictures/event_spain_send_commie.dds"
+    }
+
+    spriteType = { 
+        name = GFX_event_Rhine
+        texturefile = "gfx/event_mod_pictures/France_Rhein_news.dds"
     }
 }
 
