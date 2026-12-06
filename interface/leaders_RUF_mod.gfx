@@ -52,7 +52,7 @@ spriteTypes = {
 
     spriteType = {
         name = "GFX_portrait_Maria_large"
-        texturefile = "gfx/leaders/CZK/CZK_Maria.dds"
+        texturefile = "gfx/leaders/CZK/CZK_Maria.jpg"
     }
 
     spriteType = {

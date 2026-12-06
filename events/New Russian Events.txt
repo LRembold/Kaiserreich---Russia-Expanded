@@ -1344,27 +1344,51 @@ country_event = {
 
     immediate = {
         news_event = russiaRUSFN.6
-        RUS = { country_event = { id = russiaRUSF.28 days = 5 } }
+        RUS = { country_event = { id = russiaRUSF.28 } }
     }
 }
 #Korea choice
 country_event = {
     id = russiaRUSF.28
     title = "Korean Provisional Government"
-    desc = russiaRUSF.28.desc
+    
+    desc = { 
+        trigger = { 
+            is_monarchy = no
+        }
+        text = russiaRUSF.28.1.desc
+    }
+
+    desc = { 
+        trigger = { 
+            is_monarchy = yes
+        }
+        text = russiaRUSF.28.2.desc
+    }
+
     picture = GFX_ManchuriaEvent
     is_triggered_only = yes 
 
-    immediate = {
-        RUS = { set_state_owner = 527 }
-        RUS = { set_state_owner = 525 }
-        RUS = { set_state_owner = 1099 }
-        RUS = { set_state_owner = 1100 }
-    }
-
     option = {
-        name = "Let us begin negotiations"
-        country_event = { id = annexation_events.3017 days = 40 }
+        name = "Long live free Korea!"
+        hidden_effect = { 
+            country_event = { id = annexation_events.3017 days = 90 }
+            RUS = { 
+                set_state_owner = 527
+                set_state_owner = 525
+                set_state_owner = 1099
+                set_state_owner = 1100
+            }
+            JAP = {
+                set_state_controller = 525
+                set_state_controller = 1099
+                set_state_controller = 1100
+            }
+        }
+        if = { 
+            limit = { is_monarchy = yes }
+            country_event = { id = russiaRUSF.29 days = 5 }
+        }
     }
 }     
 #Shatilov operation
@@ -1373,13 +1397,7 @@ country_event = {
     title = "Shatilov's Magnum Opus"
     desc = russiaRUSF.29.desc
     picture = GFX_ShatilovOKR
-    fire_only_once = yes 
-
-    trigger = {
-        tag = RUS 
-        is_monarchy = yes
-        527 = { is_controlled_by = RUS }
-    }
+    is_triggered_only = yes
 
     option = {
         name = "A operation worthy of the cinemas"
@@ -3173,6 +3191,7 @@ country_event = {
         71 = { transfer_state_to = CZE add_core_of = CZE }
         664 = { transfer_state_to = CZE add_core_of = CZE }
         CZE = { 
+            set_country_flag = CZK_government_democratic
             CZE = { set_cosmetic_tag = CZE_czechoslavakia }
             country_event = { id = russiaRUSF.94 } 
             set_politics = { 
@@ -3273,6 +3292,7 @@ country_event = {
         664 = { transfer_state_to = CZE add_core_of = CZE }
         RUS = { add_to_faction = CZE }
         CZE = { 
+            set_country_flag = CZK_government_national_populist
             CZE = { set_cosmetic_tag = CZE_czechoslavakia }
             country_event = { id = russiaRUSF.94 } 
             set_politics = { 
@@ -3494,7 +3514,7 @@ country_event = {
 
     trigger = { 
         original_tag = RUS 
-        INC = { has_war_with = GEA }
+        VIN = { has_war_with = GEA }
     }
 
     mean_time_to_happen = { days = 3 }
@@ -3506,7 +3526,7 @@ country_event = {
             amount = -1000
             producer = RUS
         }
-        INC = { 
+        VIN = { 
             add_equipment_to_stockpile = {
                 type = infantry_equipment
                 amount = 1000
@@ -3514,7 +3534,7 @@ country_event = {
             }
             country_event = { id = russiaRUSF.72 days = 15 }
         }
-        INC = {
+        VIN = {
             give_military_access = RUS
         }
     }
@@ -3537,7 +3557,7 @@ country_event = {
             amount = -2000
             producer = RUS
         }
-        INC = { 
+        VIN = { 
             add_equipment_to_stockpile = {
                 type = infantry_equipment
                 amount = 2000
@@ -4044,7 +4064,7 @@ country_event = {
         name = "The rebirth of the Special Chancellery"
         create_intelligence_agency = {
             name = "PDVM"
-            icon = GFX_intelligence_agency_logo_kr_rus
+            icon = GFX_PVDM_logo
         }
     }
 }
@@ -5657,7 +5677,7 @@ country_event = { #Ottoman separate peace
 
     trigger = { 
         original_tag = RUS
-        OTT = { surrender_progress < 0.40 }
+        OTT = { surrender_progress > 0.40 }
         OTT = { is_in_faction_with = GER }
         RUS = { 
             has_war_with = OTT
@@ -5765,9 +5785,61 @@ country_event = { #Ottoman separate peace
             }
             RUS = { set_state_owner = 164 }
         }
+        if = { 
+            limit = { 
+                230 = {
+                    is_owned_by = OTT
+                }
+            }
+            RUS = { set_state_owner = 230 }
+        }
+        if = { 
+            limit = { 
+                812 = {
+                    is_owned_by = OTT
+                }
+            }
+            RUS = { set_state_owner = 812 }
+        }
+        if = { 
+            limit = { 
+                413 = {
+                    is_owned_by = OTT
+                }
+            }
+            RUS = { set_state_owner = 413 }
+        }
+        if = { 
+            limit = { 
+                421 = {
+                    is_owned_by = OTT
+                }
+            }
+            RUS = { set_state_owner = 421 }
+        }
+        if = { 
+            limit = { 
+                417 = {
+                    is_owned_by = OTT
+                }
+            }
+            RUS = { set_state_owner = 417 }
+        }
         white_peace = { 
             tag = OTT
             message = OTT_RUS_peace_tt
+        }
+        INT = { 
+            white_peace = { 
+            tag = OTT
+            message = OTT_RUS_peace_tt
+            }
+        }
+        JAP = { 
+            white_peace = { 
+            tag = OTT
+            message = OTT_RUS_peace_tt
+        }
         }
         OTT = { leave_faction = yes }
         if = { 
@@ -6457,4 +6529,7 @@ country_event = {
     immediate = { 
         news_event = russiaRUSFN.34
     }
+}
+country_event = { 
+
 }

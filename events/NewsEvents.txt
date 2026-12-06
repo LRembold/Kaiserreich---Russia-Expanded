@@ -572,12 +572,18 @@ news_event = {
         trigger = { 
             not = { tag = RUS }
         }
-        name = "The Japanese Empire is done"
+        name = "The German Empire is in danger"
     }
     option = {
         trigger = { 
             tag = RUS
         }
-        name = "Next stop, Pusan!"
+        name = "Good job, comrades!"
+    }
+    option = {
+        trigger = { 
+            tag = GER
+        }
+        name = "Wer will des stroner Huter sein?"
     }
 }

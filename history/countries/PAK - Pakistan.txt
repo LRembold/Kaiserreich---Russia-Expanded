@@ -61,9 +61,5 @@ ROOT = {
 
 #Political leaders
 recruit_character = PAK_Jinnah
-#Military Leaders
 recruit_character = PAK_German_Mission
-recruit_character = 
-#Advisiors
-recruit_character = 
-recruit_character = 
+

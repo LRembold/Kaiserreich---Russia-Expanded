@@ -574,5 +574,10 @@ spriteTypes = {
         name = GFX_event_Rhine
         texturefile = "gfx/event_mod_pictures/France_Rhein_news.dds"
     }
+
+    spriteType = {
+        name = GFX_PVDM_logo
+        texturefile = "gfx/interface_mod_pictures/operatives/agencies/pvdm_emblem_imperial_pair.png"
+    }
 }
 
