@@ -322,11 +322,21 @@ characters = {
 				small = GFX_portrait_RUS_mikhail_levitov_army_small
             }
         }
-        country_leader = {
-            desc = HLA_Levitov_desc
-            ideology = paternal_autocrat_subtype
-        }
     }
+
+	HLA_Ben_Gurion = {
+		name = HLA_Ben_Gurion
+		desc = HLA_Ben_Gurion_desc
+		portraits = {
+			civilian = {
+				large = GFX_portrait_HLA_ben_gurion
+			}
+		}
+		country_leader = { 
+			ideology = social_democrat_subtype
+			desc = HLA_Ben_Gurion_desc
+		}
+	}
     
     #Grand Duchy of Finland
     GDF_carl_gustaf_mannerheim = {

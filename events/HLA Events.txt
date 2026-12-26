@@ -1,0 +1,122 @@
+###########################
+# Holy Land and Events
+###########################
+
+add_namespace = HLARUSF
+
+country_event = {
+	id = HLARUSF.1
+	title = "Organization of the Holy Land"
+	desc = HLARUSF.1.d
+	picture = GFX_Event_Jerusalem
+	is_triggered_only = yes
+
+	option = {
+		name = "Set up a Proctectorate based in Inter-Religious cooperation"
+		HLA = { 
+			set_country_flag = HLA_Protectorate
+		}
+	}
+
+	option = {
+		name = "Let the Jews have their Zion"
+		HLA = {
+			hidden_effect = {
+				set_cosmetic_tag = HLA_ISR
+				set_country_flag = HLA_Jewish_state
+				remove_ideas = HLA_Zionism 
+				set_party_name = {
+					ideology = totalist
+					name = HLA_ISR_totalist_party
+					long_name = HLA_ISR_totalist_party_long
+				}
+				set_party_name = {
+					ideology = syndicalist
+					name = HLA_ISR_syndicalist_party
+					long_name = HLA_ISR_syndicalist_party_long
+				}
+
+				set_party_name = {
+					ideology = radical_socialist
+					name = HLA_ISR_radical_socialist_party
+					long_name = HLA_ISR_radical_socialist_party_long
+				}
+
+				set_party_name = {
+					ideology = social_democrat
+					name = HLA_ISR_social_democrat_party
+					long_name = HLA_ISR_social_democrat_party_long
+				}
+				set_party_name = {
+					ideology = social_liberal
+					name = HLA_ISR_social_liberal_party
+					long_name = HLA_ISR_social_liberal_party_long
+				}
+
+				set_party_name = {
+					ideology = market_liberal
+					name = HLA_ISR_market_liberal_party
+					long_name = HLA_ISR_market_liberal_party_long
+				}
+				set_party_name = {
+					ideology = social_conservative
+					name = HLA_ISR_social_conservative_party
+					long_name = HLA_ISR_social_conservative_party_long
+				}
+				set_party_name = {
+					ideology = authoritarian_democrat
+					name = HLA_ISR_authoritarian_democrat_party
+					long_name = HLA_ISR_authoritarian_democrat_party_long
+				}
+
+				set_party_name = {
+					ideology = paternal_autocrat
+					name = HLA_ISR_paternal_autocrat_party
+					long_name = HLA_ISR_paternal_autocrat_party_long
+				}
+				set_party_name = {
+					ideology = national_populist
+					name = HLA_ISR_national_populist_party
+					long_name = HLA_ISR_national_populist_party_long
+				}
+			}
+		}
+	}
+}
+country_event = {
+	id = HLARUSF.2
+	title = "Israeli government requests weapons"
+	desc = HLARUSF.2.d
+	picture = GFX_Event_Jerusalem
+	is_triggered_only = yes
+
+	option = {
+		name = "Send [HLA.GetLeader] arms"
+		add_manpower = -50000
+		send_equipment = {
+            type = infantry_equipment_1
+            amount = 1500
+            target = HLA
+            producer = ROOT
+        }
+		HLA = { 
+			add_manpower = 50000
+		}
+	}
+}
+country_event = {
+	id = HLARUSF.3
+	title = "Premiership of Israel"
+	desc = HLARUSF.3.d
+	picture = GFX_Event_Gurion
+	is_triggered_only = yes 
+
+	option = {
+		name = "Good luck Prime Minister"
+		HLA = { 
+			set_politics = {
+				ruling_party = social_democrat
+            }
+		}
+	}
+}

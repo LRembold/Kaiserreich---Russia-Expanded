@@ -109,7 +109,7 @@ news_event = {
     is_triggered_only = yes 
     major = yes 
     option = {
-        name = "The Emperor remember`s 1814"
+        name = "The Emperor remembers 1814"
     }
 }
 news_event = {
@@ -327,8 +327,8 @@ news_event = {
     option = {
         trigger = { 
             tag = RUS
-            name = "We should have expected this"
         }
+        name = "We should have expected this"
     }
 }
 news_event = {
@@ -585,5 +585,29 @@ news_event = {
             tag = GER
         }
         name = "Wer will des stroner Huter sein?"
+    }
+}
+news_event = { 
+    id = russiaRUSFN.35
+    title = "Russia enters Bern"
+    major = yes
+    picture = GFX_event_Suvorov_Alps
+    desc = russiaRUSFN.35.d
+    is_triggered_only = yes 
+
+    option = {
+        trigger = { 
+            tag = RUS 
+        }
+        name = "Allas, Suvorov would be proud"
+    }
+
+    option = {
+        trigger = { 
+            NOT = { 
+                tag = RUS 
+            }
+        }
+        name = "Switzerland is on the brink"
     }
 }

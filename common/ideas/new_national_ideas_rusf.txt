@@ -71,6 +71,22 @@ ideas = {
             }
         }
     }
+    country = {
+        RUS_VIN_Trade = { 
+            cancel = {
+                has_war_with = VIN 
+                VIN = { exists = no }
+            }
+            picture = GFX_idea_RUS_VIN_Trade
+            desc = RUS_VIN_Trade_desc
+            targeted_modifier = { 
+                tag = RUS 
+                extra_trade_to_target_factor = 0.5
+                trade_cost_for_target_factor = -0.3
+            }
+            
+        }
+    }
 }   
 #Holy Land Ideas
 ideas = {
@@ -175,8 +191,8 @@ ideas = {
         }
     }
     country = {
-        RUS_OttoCash = {
-            picture = GFX_idea_RUS_OttoCash
+        RUS_OttoCash_pay = {
+            picture = GFX_idea_RUS_OttoCash_pay
             modifier = {
                 consumer_goods_factor = 0.15
             } 
@@ -284,49 +300,6 @@ ideas = {
 #Afghanistan 
 ideas = { 
     country = { 
-        AFG_College = { 
-            picture = GFX_idea_AFG_College
-            desc = AFG_College_desc
-            modifier = { 
-                research_speed_factor = 0.05
-                war_support_factor = -0.1
-                stability_factor = -0.1
-            }
-        }
-    }
-    country = { 
-        AFG_Pashtun_Nationalism = { 
-            picture = GFX_idea_AFG_Pashtun_Nationalism
-            desc = AFG_Pashtun_Nationalism_desc
-            modifier = { 
-                stability_factor = 0.1
-                war_support_factor = 0.1
-                conscription_factor = 0.1
-                equipment_capture_factor = 0.1
-            }
-        }
-    }
-    country = { 
-        AFG_OttomanMission = { 
-            picture = GFX_idea_AFG_OttomanMission
-            desc = AFG_RusHelp_desc
-            modifier = {
-                planning_speed = 0.2
-                experience_gain_army = 0.1
-            }
-        }
-    }
-    country = { 
-        AFG_Peshawar = {
-            picture = GFX_idea_AFG_Peshawar
-            desc = AFG_Peshawar_desc
-            modifier = { 
-                political_power_gain = -0.2
-                research_speed_factor = 0.05
-            }
-        }
-    }
-    country = { 
         AFG_Quetta = { 
             picture = GFX_idea_AFG_Quetta
             desc = AFG_QuettaCrisis_desc
@@ -337,53 +310,6 @@ ideas = {
                     attack_bonus_against = 0.1
                 }
                 war_support_factor = 0.1
-            }
-        }
-    }
-    country = { 
-        AFG_Industrialization = { 
-            picture = GFX_idea_AFG_Industrialization
-            desc = AFG_Industrialization_desc
-            modifier = { 
-                factory_energy_consumption = -0.2 
-                production_lack_of_resource_penalty_factor = -0.2
-                production_factory_start_efficiency_factor = -0.05
-                production_factory_max_efficiency_factor = -0.2
-                production_speed_industrial_complex_factor = 0.1
-
-            }
-        }
-    }
-    country = {
-        AFG_Basmachi = { 
-            picture = GFX_idea_AFG_Basmachi
-            desc = AFG_Basmachi_desc
-            modifier = { 
-                national_populist_drift = 0.05
-                stability_factor = -0.1
-                war_support_factor = -0.1
-            }
-        }
-    }
-    country = {
-        AFG_Tribes = { 
-            picture = GFX_idea_AFG_Tribes
-            desc = AFG_Tribes_desc
-            modifier = { 
-                conscription_factor = -0.2
-                stability_factor = -0.2
-                war_support_factor = -0.2
-            }
-        }
-    }
-    country = { 
-        AFG_BlackMondayIdea = { 
-            picture = GFX_idea_AFG_BlackMondayIdea
-            desc = AFG_BlackMondayIdea_desc
-            modifier = { 
-                consumer_goods_factor = 0.2
-                stability_factor = -0.1
-                research_speed_factor = -0.1
             }
         }
     }

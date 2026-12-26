@@ -64,5 +64,10 @@ spriteTypes = {
         name = "GFX_Portrait_RUS_Mikhail_Kirponos_large"
         textureFile = "gfx/leaders/RUS/SOV_Mikhail_Kirponos.png"
     }
+
+    spriteType = {
+        name = "GFX_portrait_HLA_ben_gurion"
+        textureFile = "gfx/leaders/HLA/portrait_ISR_david_ben_gurion.dds"
+    }
 }
 

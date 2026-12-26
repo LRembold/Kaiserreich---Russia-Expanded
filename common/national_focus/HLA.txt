@@ -21,136 +21,53 @@ focus_tree = {
 		x = 5
 		y = 1
 		cost = 1
-		available = { 
-			has_country_leader = { 
-				character = HLA_Levitov
-				ruling_only = yes 
-			}
-		}
 		icon = GFX_focus_russian_cooperation
 		continue_if_invalid = no
 		cancel_if_invalid = yes
-	}
-	focus = {
-		id = hla_loan
-		x = 4
-		y = 2
-		cost = 1
-		available = { 
-			has_country_leader = { 
-				character = HLA_Levitov
-				ruling_only = yes 
+		completion_reward = { 
+			overlord = { 
+				country_event = { id = HLARUSF.1 }
 			}
 		}
-		icon = GFX_goal_generic_recovery
-		continue_if_invalid = no
-		cancel_if_invalid = yes
+	}
+	
+	#Protectorate tree
+	focus = {
+		id = hla_country
+		icon = GFX_focus_russian_cooperation
 		prerequisite = {
 			focus = hla_setup
 		}
-		completion_reward = {
-			add_political_power = 100
-			add_stability = 0.1
-			454 = {
-				add_compliance = 0.2
-			}
-			swap_ideas = {
-				remove_idea = HLA_Desctruction
-				add_idea = HLA_Desctruction2
-			}
-		}
-	}
-	focus = {
-		id = hla_garrison
-		x = 6
-		y = 2
-		cost = 2
-		available = { 
-			has_country_leader = { 
-				character = HLA_Levitov
-				ruling_only = yes 
-			}
-		}
-		icon = GFX_goal_army_guy_2
-		continue_if_invalid = no
-		cancel_if_invalid = yes
-		prerequisite = {
-			focus = hla_setup
-		}
-		completion_reward = {
-			add_manpower = 10000
-			division_template = {
-				name = "Military Garrison"
-				priority = 1
-				regiments = {
-					infantry = {
-						x = 0
-						y = 0
-					}
-					infantry = {
-						x = 0
-						y = 1
-					}
-					infantry = {
-						x = 0
-						y = 2
-					}
-					infantry = {
-						x = 0
-						y = 3
-					}
-				}
-			}
-		}
-	}
-	focus = {
-		id = hla_reunion
-		x = 5
+		allow_branch = { has_country_flag = HLA_Protectorate }
+		cost = 3
+		x = 3
 		y = 3
-		cost = 2
-		available = { 
-			has_country_leader = { 
-				character = HLA_Levitov
-				ruling_only = yes 
-			}
-		}
-		icon = GFX_goal_new_treaty
-		continue_if_invalid = no
-		cancel_if_invalid = yes
-		prerequisite = {
-			focus = hla_garrison
-		}
-		prerequisite = {
-			focus = hla_loan
-		}
 		completion_reward = {
-			HLA = {
-				remove_ideas = {
-					HLA_Zionism
-					HLA_Arab_Resistance
-					HLA_Foreign_Police
-				}
-				set_politics = {
-					ruling_party = social_conservative
-				}
+			overlord = { 
+				country_event = { id = HLARUSF.2 }
 			}
 		}
+	}
+	focus = { 
+
 	}
 
 	#Zionist tree
 
 	focus = { 
 		id = hla_zionism
-		x = 5
-		y = 4
-
-		available = {
-			has_country_flag = HLA_Jewish_state
+		x = 7
+		y = 3
+		prerequisite = {
+			focus = hla_setup
 		}
+		allow_branch = { has_country_flag = HLA_Jewish_state }
 
 		icon = GFX_goal_generic_political_reform
 		completion_reward = {
-			set_cosmetic_tag = HLA_ISR
+			overlord = { 
+				country_event = { id = HLARUSF.3 }
+			}
 		}
 	}
 }

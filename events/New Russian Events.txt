@@ -17,8 +17,9 @@ country_event = {
     }
 
     immediate = {
-        hidden = { 
-            country_event = { id = russiaRUSF.49 days = 365 }
+        hidden_effect = { 
+            country_event = { id = russiaRUSF.49 days = 450 }
+            country_event = { id = russiaRUSF.128 days = 365 }
         }
     }
 
@@ -88,7 +89,7 @@ country_event = {
     fire_only_once = yes
 
     option = { 
-        name = "A once in a Millenium opportunity"
+        name = "A once in a Millennium opportunity"
         ai_chance = { base = 100 }
         create_wargoal = {
             type = annex_everything
@@ -131,8 +132,10 @@ country_event = {
     fire_only_once = yes 
 
     immediate = {
-        RUS_aleksandr_kolchak = {
-            unit_leader_event = { id = russiaRUSF.115 days = 20  } 
+        hidden_effect = { 
+            RUS_aleksandr_kolchak = {
+                unit_leader_event = { id = russiaRUSF.115 days = 20  } 
+            }
         }
     }
 
@@ -696,7 +699,7 @@ country_event = {
 #Bruh, why
 country_event = {
     id = russiaRUSF.10
-    title = "Damn, i didnt expect people to go socialist"
+    title = "Damn, I didn't expect people to go socialist"
     desc = russiaRUSF.10.desc
     picture = GFX_Czech_Legion_Event
     hidden = yes 
@@ -1094,13 +1097,7 @@ country_event = {
     desc = russiaRUSF.16.d
     picture = GFX_MarshalBode_Event
     fire_only_once = yes
-
-    trigger = {
-        character = { 
-            RUS_Sofia_Bode   
-            skill = 5  
-        }
-    }
+    is_triggered_only = yes 
 
     option = {
         name = "The Baroness of Victory fought hard for this honor"
@@ -1111,7 +1108,7 @@ country_event = {
     }
 
     option = {
-        name = "A womam Marshall? That would be too much for the army"
+        name = "A woman Marshall? That would be too much for the army"
     }
 
 #Bulak
@@ -1160,7 +1157,7 @@ country_event = {
 #Ataman Dutov - Monarchy
 country_event = {
     id = russiaRUSF.18
-    title = "Ataman Dutov`s revenge"
+    title = "Ataman Dutov's revenge"
     desc = russiaRUSF.18.desc
     picture = GFX_Dutov_Event
     fire_only_once = yes 
@@ -1169,7 +1166,7 @@ country_event = {
         tag = RUS
         has_country_leader = { 
             character = RUS_pyotr_wrangel
-            rulling_only = yes
+            ruling_only = yes
         }
     }
 
@@ -1188,7 +1185,7 @@ country_event = {
 #Republican Dutov
 country_event = {
     id = russiaRUSF.19
-    title = "Ataman Dutov`s revenge"
+    title = "Ataman Dutov's revenge"
     desc = russiaRUSF.19.desc
     picture = GFX_Dutov_Event
     fire_only_once = yes 
@@ -1201,7 +1198,7 @@ country_event = {
         tag = RUS 
         has_country_leader = { 
             character = RUS_anton_denikin
-            rulling_only = yes 
+            ruling_only = yes 
         }
     }
 
@@ -1227,6 +1224,14 @@ country_event = {
         declare_war_on = { target = JAP type = annex_everything }
         declare_war_on = { target = FNG type = annex_everything }
         news_event = { id = russiaRUSFN.4 }
+        if = {
+            limit = { 
+                OR = { 
+                    is_monarchy = no 
+                    RUS_is_demrus = no
+                }
+            }
+        }
     }
 
     option = {
@@ -1291,7 +1296,7 @@ country_event = {
     is_triggered_only = yes 
 
     option = {
-        name = "Let the world know that Russia is a friend of the Budha"
+        name = "Let the world know that Russia is a friend of the Buddha"
     }
 } 
 country_event = {
@@ -1379,10 +1384,37 @@ country_event = {
                 set_state_owner = 1099
                 set_state_owner = 1100
             }
-            JAP = {
-                set_state_controller = 525
-                set_state_controller = 1099
-                set_state_controller = 1100
+            IF = { 
+                limit = { 
+                    525 = { 
+                        is_controlled_by = JAP
+                    }
+                    JAP = { set_state_controller = 525 }
+                }
+            }
+            IF = { 
+                limit = { 
+                    527 = { 
+                        is_controlled_by = JAP
+                    }
+                    JAP = { set_state_controller = 527 }
+                }
+            }
+            IF = { 
+                limit = { 
+                    1099 = { 
+                        is_controlled_by = JAP
+                    }
+                    JAP = { set_state_controller = 1099 }
+                }
+            }
+            IF = { 
+                limit = { 
+                    1100 = { 
+                        is_controlled_by = JAP
+                    }
+                    JAP = { set_state_controller = 1100 }
+                }
             }
         }
         if = { 
@@ -1448,7 +1480,7 @@ country_event = {
         news_event = russiaRUSFN.8
     }
 }
-#Stolen Peace event from Kaiserreich and corrected by chatgpt modding buttler this will be my greatest sucess or i will fuck up the game beyond belivable
+#Stolen Peace event from Kaiserreich and corrected by chatgpt modding buttler this will be my greatest success or i will fuck up the game beyond belivable
 ### Treaty of London -- RUS-INT peace after fall of France
 country_event = { # RUS: peace with INT?
     id = russiaRUSF.32
@@ -1800,7 +1832,6 @@ country_event = {
 	}
 
 	option = {
-		log = "[GetLogInfo]: event russiaRUSF.8 option russiaRUSF.8.a"
 		name = "Let the Exiles back south, while we occupy the north, for now"
 		ai_chance = { base = 80 }
 
@@ -1827,7 +1858,7 @@ country_event = {
 					any_neighbor_state = { is_controlled_by = NFA }
 					is_coastal = yes
 				}
-				set_state_controller_to_to = ROOT
+				set_state_controller_to = ROOT
 			}
 		}
 		# ... (repeat same structure as original, replacing GER → RUS)
@@ -1842,7 +1873,6 @@ country_event = {
 	}
 
 	option = {
-		log = "[GetLogInfo]: event russiaRUSF.8 option russiaRUSF.8.b"
 		name = "Let us create a new France" #Dont offer
 		ai_chance = { base = 20 }
 		reverse_add_opinion_modifier = { target = NFA modifier = KR_disapproves_of_govt }
@@ -1862,7 +1892,6 @@ country_event = {
 	is_triggered_only = yes
 
 	option = {
-		log = "[GetLogInfo]: event russiaRUSF.1226 option russiaRUSF.1226.a"
 		name = russiaRUSF.39.a
 		reverse_add_opinion_modifier = { target = RUS modifier = KR_disapproves_of_govt }
 	}
@@ -1878,7 +1907,6 @@ country_event = {
 	is_triggered_only = yes
 
 	option = {
-		log = "[GetLogInfo]: event russiaRUSF.11 option russiaRUSF.11.a"
 		name = russiaRUSF.40.a
 		reverse_add_opinion_modifier = { target = RUS modifier = KR_approves_of_govt }
 	}
@@ -2007,7 +2035,7 @@ country_event = {
 }
 country_event = {
     id = russiaRUSF.44
-    title = "Bella gerant alii, tu felix... Russia?... nube"
+    title = "Bella gerant alii, tu felix... Rossyia?... nube"
     desc = russiaRUSF.44.d
     picture = GFX_RUSWedding 
     is_triggered_only = yes
@@ -2023,7 +2051,6 @@ country_event = {
             delete_unit = {
                 disband = yes 
             }
-            
             every_character = {
                 limit = {
                     is_unit_leader = yes
@@ -2067,20 +2094,15 @@ country_event = {
     fire_only_once = yes 
 
     trigger = {
-        original_tag = RUS
-        GEO = { 
-            has_country_leader = { 
-                character = GEO_giorgi_bagration_mukhraneli
-                ruling_only = yes
-            } 
-            has_completed_focus = { focus = GEO_pipeline_seized }
+        has_country_leader = {
+            character = RUS_kirill_romanov
+            ruling_only = yes
         }
-        AND = { 
-            RUS = { is_monarchy = yes } 
-        }
+        GEO = {
+            has_completed_focus = GEO_pipeline_seized
+            has_completed_focus = GEO_george_bagration_monarch
+        } 
     }
-        
-    
 
     mean_time_to_happen = { days = 1 }
 
@@ -2108,7 +2130,7 @@ country_event = {
     mean_time_to_happen = { days = 60 }
 
     option = {
-        name = "Berlim will be furious"
+        name = "Berlin will be furious"
         hidden_effect = {
         set_temp_variable = { RUS_power_change = 5 }
 		RUS_change_projection = yes
@@ -2120,11 +2142,11 @@ country_event = {
                 add_dynamic_modifier = { modifier = RUS_georgia_modifier_autonomy }
             }
             news_event = russiaRUSFN.11
-            add_timed_idea = { idea = RUS_OttoCash days = 120 }
+            add_timed_idea = { idea = RUS_OttoCash_pay days = 120 }
             OTT = {
                 add_timed_idea = { idea = OTT_OttoCash days = 120 }
                 country_event = { id = russiaRUSF.48 days = 2 } 
-                add_idea = { idea = OTT_GermanHelp }
+                add_ideas = { idea = OTT_GermanHelp }
             }
         }
     }
@@ -2137,7 +2159,7 @@ country_event = {
     is_triggered_only = yes
 
     option = {
-        name = "The fatefull decisions of 1915 still haunts us"
+        name = "The fateful decisions of 1915 still haunt us"
         add_war_support = 0.05
         add_equipment_to_stockpile = {
             type = infantry_equipment
@@ -2190,7 +2212,7 @@ country_event = {
         limit = {
             GEO = {
                 has_completed_focus = GEO_kept_pipeline
-                has_completed_focus = GEO_bagration_monarch
+                has_completed_focus = GEO_george_bagration_monarch
             }
         }
         set_country_flag = RUS_maria_marriage
@@ -2431,8 +2453,7 @@ country_event = {
     is_triggered_only = yes 
 
     option = { 
-        name = "May Alaska be the Americans Don"
-
+        name = "May Alaska be the America`s Don"
         463 = { 
             transfer_state_to = ALA
             add_core_of = ALA 
@@ -2547,9 +2568,7 @@ country_event = {
     desc = russiaRUSF.56.d
     picture = GFX_RUS_India
     fire_only_once = yes 
-    trigger = { 
-       
-    } 
+    is_triggered_only = yes 
 
    option = { 
        name = "I like current india"
@@ -2708,7 +2727,7 @@ country_event = {
     }
 
     option = { 
-        name = "A bond forged by the trenches of war is unbreakable"
+        name = "A bond forged by war is unbreakable"
         hidden_effect = {
             RUS = {
                 give_military_access = SER
@@ -2819,13 +2838,13 @@ country_event = {
 #Letter event
 country_event = { 
     id = russiaRUSF.62
-    title = "A coup in the archieves"
+    title = "A coup in the archives"
     desc = russiaRUSF.62.d
     picture = GFX_ShatilovOKR
     fire_only_once = yes
 
     trigger = { 
-        originaL_tag = RUS 
+        original_tag = RUS 
         has_country_leader = { 
             character = RUS_pyotr_wrangel 
             ruling_only = yes 
@@ -2887,8 +2906,10 @@ country_event = {
 
     option = { 
         name = "Let us keep the province"
+        419 = { enable_state_integration_80_compliance = yes } 
         419 = { 
             add_claim_by = RUS
+            add_dynamic_modifier = { modifier = RUS_azeirbaijan_modifier_autonomy }  
         }
         trigger = { 
             NOT = { is_in_faction_with = AZR } 
@@ -2899,9 +2920,10 @@ country_event = {
         name = "Annex Tabriz and Urmia"
         419 = { 
             add_claim_by = RUS
+            add_dynamic_modifier = { modifier = RUS_azeirbaijan_modifier_autonomy } 
         }
         417 = { 
-        add_claim_by = RUS
+            add_claim_by = RUS
         }
         trigger = { 
             NOT = { is_in_faction_with = AZR } 
@@ -2921,8 +2943,6 @@ country_event = {
             add_core_of = AZR
         }
     }
-
-
 }
 country_event = { 
     id = russiaRUSF.66
@@ -2931,22 +2951,18 @@ country_event = {
     picture = GFX_Event_Grand_Duchy
     fire_only_once = yes 
     
-    trigger = { 
-        original_tag = RUS 
-        AND = { 
-            RUS = { 
-                OR = { 
-                    has_idea = RUS_INT_deal
-                    has_idea = RUS_INT_deal_2
-                    has_idea = RUS_INT_deal_3
-                }
-            } 
-            FIN = {
-                OR = { 
-                    has_government = syndicalist
-                    has_government = radical_socialist
-                    has_government = totalist
-                }
+    trigger = {
+        original_tag = RUS
+        OR = {
+            has_idea = RUS_INT_deal
+            has_idea = RUS_INT_deal_2
+            has_idea = RUS_INT_deal_3
+        }
+        FIN = {
+            OR = {
+                has_government = syndicalist
+                has_government = radical_socialist
+                has_government = totalist
             }
         }
     }
@@ -2978,7 +2994,7 @@ country_event = {
 }
 country_event = { 
     id = russiaRUSF.67
-    title = "Czechoslovakian National Committe Mobilize"
+    title = "Czechoslovakian National Committee Mobilizes"
     desc = russiaRUSF.67.d
     picture = GFX_Czech_Legion_Event
     fire_only_once = yes 
@@ -3425,6 +3441,8 @@ country_event = {
                         news_event = romania_events.150
                     }
                     country_event = { id = romania_events.101 days = 1 }
+                    uncomplete_national_focus = { focus = ROM_legionary_victory uncomplete_children = yes }
+                    complete_national_focus = { focus = ROM_michael } 
                 }
             }
             40 = {
@@ -3440,7 +3458,7 @@ country_event = {
     }
 
     option = {
-        name = "All for a allied King, mobilize the paratroopers"
+        name = "All for an allied King, mobilize the paratroopers"
         trigger = { is_monarchy = yes }
         hidden_effect = { 
         random_list = {
@@ -3452,6 +3470,8 @@ country_event = {
                         news_event = romania_events.150
                     }
                     country_event = { id = romania_events.101 }
+                    uncomplete_national_focus = { focus = ROM_legionary_victory uncomplete_children = yes }
+                    complete_national_focus = { focus = ROM_michael } 
                 }
                 news_event = { id = russiaRUSFN.15 }
             }
@@ -3487,14 +3507,14 @@ country_event = {
 }
 country_event = { 
     id = russiaRUSF.69
-    title = "A magnific screwup"
+    title = "magnificent screw-up"
     desc = russiaRUSF.69.d
     picture = GFX_RomaniaFUP
     is_triggered_only = yes 
     hidden = yes 
 
     option = { 
-        name = "They shoud have choosen the easy way"
+        name = "They should have chosen the easy way"
         news_event = { id = russiaRUSFN.16 }
         ROM = { leave_faction = yes }
         RUS = { 
@@ -3532,6 +3552,7 @@ country_event = {
                 amount = 1000
                 producer = RUS
             }
+            reverse_add_opinion_modifier = { target = RUS modifier = KR_approves_of_govt } 
             country_event = { id = russiaRUSF.72 days = 15 }
         }
         VIN = {
@@ -3563,12 +3584,10 @@ country_event = {
                 amount = 2000
                 producer = RUS
             }
-            give_resource_rights = {
-                receiver = RUS 
-                state = 286
-                resources = { rubber }
-            
-            }
+            add_ideas = RUS_VIN_Trade
+        }
+        RUS = {  
+            reverse_add_opinion_modifier = { target = VIN modifier = KR_approves_of_govt } 
         }
         set_temp_variable = { RUS_power_change = -5 }
 		RUS_change_projection = yes
@@ -3657,7 +3676,7 @@ country_event = {
     }
 
     option = { 
-        name = "YOU SHOULDNT BE SEING THIS"
+        name = "YOU shouldn't BE SEING THIS"
     }
 }
 country_event = { 
@@ -4082,7 +4101,7 @@ country_event = {
     }
 
     option = {
-        name = "Maintanance of economic ties and Gotland shall do, for now"
+        name = "Maintenance of economic ties and Gotland shall do, for now"
         124 = { transfer_state_to = GER add_claim_by = GER }
         set_country_flag = GER_Temp_Got
     }
@@ -4236,6 +4255,7 @@ country_event = {
     desc = russiaRUSF.94.d
     hidden = yes 
     fire_only_once = yes 
+    is_triggered_only = yes 
 
     immediate = { 
         if = {
@@ -6244,7 +6264,7 @@ country_event = { #Renaming the Military Schools
 }
 unit_leader_event = {
     id = russiaRUSF.115
-    title = "Modernization of Finnish naval infraestructure"
+    title = "Modernization of Finnish naval infrastructure"
     desc = russiaRUSF.115.d
 
     is_triggered_only = yes
@@ -6293,6 +6313,27 @@ country_event = {
 
     option = { 
         name = "Free Armenia in free Russia"
+        ARM = { 
+            every_character = {
+                limit = {
+                    is_unit_leader = yes
+				}
+				demote_leader = yes
+			}
+            set_nationality = {
+                target_country = RUS
+                character =  ARM_garegin_nzhdeh
+            }
+            set_nationality = { 
+                target_country = RUS
+                character = ARM_christophor_araratyan
+            }
+            set_nationality = { 
+                target_country = RUS
+                character = ARM_drastamat_kanayan
+            }
+
+        }
         RUS = { 
             annex_country = { 
                 target = ARM
@@ -6319,7 +6360,7 @@ country_event = {
 }
 country_event = {
     id = russiaRUSF.118
-    title = "Tzar Rouble"
+    title = "Czar Rouble"
     picture = GFX_KingRuble
     
     desc = { 
@@ -6531,5 +6572,132 @@ country_event = {
     }
 }
 country_event = { 
+    id = russiaRUSF.126
+    title = "Dismantling of the Semyonov-Diterikhs clique"
+    picture = GFX_report_event_RUS_siberia1
+    fire_only_once = yes 
 
+    trigger = { 
+        885 = { is_controlled_by = RUS }
+        OR = {
+            has_government = national_populist
+            has_government = totalist
+            has_government = syndicalist 
+            has_government = radical_socialist
+        }
+    }
+    desc = {
+        trigger = {
+            has_government = national_populist
+        }
+        text = russiaRUSF.126.d.1
+    }
+    desc = {
+        trigger = {
+            OR = { 
+                has_government = totalist
+                has_government = radical_socialist
+                has_government = syndicalist
+            }
+        }
+        text = russiaRUSF.126.d.2
+    }
+
+    option = {
+        name = "Good riddance"
+        set_country_flag = RUS_semyonov_killed
+		clr_country_flag = RUS_semyonov_uprising
+    }
+} 
+country_event = {
+    id = russiaRUSF.127
+    title = "American Refugees land on Russia"
+    desc = russiaRUSF.127.d
+    picture = GFX_report_event_CAN_refugees
+    fire_only_once = yes
+
+    trigger = {
+        is_at_peace = yes
+        has_global_flag = USA_civil_war_over_flag
+        original_tag = RUS
+        WCA = { exists = yes }
+        NOT = { 
+            OR = { 
+                has_government = national_populist
+                has_government = radical_socialist
+                has_government = totalist
+                has_government = syndicalist
+            }
+        }
+    }
+
+    option = {
+        name = "Welcome to Free Russia"
+        408 = { 
+            add_building_construction = {
+                type = industrial_complex
+                level = 2
+                instant_build = yes 
+            }
+            add_extra_state_shared_building_slots = 2
+        }
+    }
+}
+country_event = {
+    id = russiaRUSF.128
+    title = "Skoblin-Plevitskaya Affair"
+    desc = russiaRUSF.128.d
+    picture = GFX_Skoblin
+    is_triggered_only = yes 
+
+    option = {
+        name = "Find him!"
+        FRA = { 
+            add_intel = { 
+                target = RUS
+                civilian_intel = 10
+                army_intel = 10
+                navy_intel = 10
+                airforce_intel = 10
+            }
+        }
+    }
+}
+country_event = {
+    id = russiaRUSF.129
+    title = "War of the 8th Coalition"
+    desc = russiaRUSF.129.d
+    picture = GFX_8thCoalition
+    fire_only_once = yes 
+
+    trigger = { 
+        original_tag = RUS
+        is_monarchy = yes 
+        RUS = { 
+            has_war_with = FRA 
+        }
+    }
+
+    mean_time_to_happen = { days = 40 }
+
+    option = { 
+        name = "Russia`s holly mission is to save Europe from itself"
+    }
+}
+country_event = { 
+    id = russiaRUSF.130
+    title = "background - Swi"
+    desc = russiaRUSF.130.d
+    picture = GFX_8thCoalition
+    fire_only_once = yes 
+
+    trigger = { 
+        3 = { 
+            is_controlled_by = RUS 
+        }
+    }
+
+    immediate = { 
+        news_event = { id = russiaRUSFN.5 }   
+    }
 }
