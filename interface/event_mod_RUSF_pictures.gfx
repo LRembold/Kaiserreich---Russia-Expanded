@@ -519,5 +519,15 @@ spriteTypes = {
         name = GFX_Skoblin
         texturefile = "gfx/event_mod_pictures/GFX_Skoblin.dds"
     }
+
+    spriteType = {
+        name = GFX_8thCoalition
+        texturefile = "gfx/event_mod_pictures/GFX_8thCoalition.dds"
+    }
+
+    spriteType = {
+        name = GFX_event_Suvorov_Alps
+        texturefile = "gfx/event_mod_pictures/Suvorov_Alps.dds"
+    }
 }
 
